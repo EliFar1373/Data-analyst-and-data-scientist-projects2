@@ -1,0 +1,6 @@
+loan_purpose,status,count(*)
+p1,1,8935
+p3,1,13996
+p4,1,12590
+p2,1,1083
+NULL,1,35
