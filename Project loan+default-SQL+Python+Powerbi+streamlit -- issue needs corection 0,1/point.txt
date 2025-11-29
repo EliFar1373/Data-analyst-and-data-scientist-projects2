@@ -1,0 +1,5 @@
+cd ""
+pip install --user streamlit pandas numpy scikit-learn sqlalchemy seaborn matplotlib
+C:\Users\elham\AppData\Roaming\Python\Python312\Scripts\streamlit.exe run loan_app.py
+http://localhost:8501
+streamlit run loan_app.py
