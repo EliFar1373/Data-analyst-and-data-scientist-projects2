@@ -29,15 +29,38 @@ if file:
     data = data.rename(columns={'co-applicant_credit_type': 'Applicant_credit_type'})
 
     # Fill numeric grouped medians
-    data['rate_of_interest'] = data.groupby('loan_type')['rate_of_interest'].transform(lambda x: x.fillna(x.median()))
-    data['dtir1'] = data.groupby('Credit_Worthiness')['dtir1'].transform(lambda x: x.fillna(x.median()))
-    data['property_value'] = data.groupby('Region')['property_value'].transform(lambda x: x.fillna(x.median()))
-    data['income'] = data['income'].fillna(data['income'].median())
-    data['LTV'] = data['LTV'].fillna(data['LTV'].median())
-    data['Upfront_charges'] = data['Upfront_charges'].fillna(data['Upfront_charges'].median())
+    data['rate_of_interest'] = (data.groupby('loan_type')['rate_of_interest'].transform(lambda x: x.fillna(x.median())))
+    data['dtir1']=(data.groupby('Credit_Worthiness')['dtir1'].transform(lambda x:x.fillna(x.median())))
 
-    age_map = {'18-24':21,'25-34':29,'35-44':39,'45-54':49,'55-64':59,'65+':70}
-    data['age'] = data['age'].map(age_map).fillna(40).astype(int)
+    data['property_value']=(data.groupby(['Region'])['property_value'].transform(lambda x:x.fillna(x.median())))
+    data['income']=data['income'].transform(lambda x:x.fillna(x.median()))
+
+    data['LTV'] = (data.groupby(['loan_amount', 'property_value'])['LTV'].transform(lambda x: x.fillna(x.median())))
+                                                                        
+    data['Upfront_charges']=(data.groupby(['loan_type','loan_amount'])['Upfront_charges'].transform(lambda x:x.fillna(x.median())))
+    data['Interest_rate_spread']=(data.groupby(['Credit_Score','loan_type'])['Interest_rate_spread'].transform(lambda x:x.fillna(x.median())))
+
+    data['LTV'] = data['LTV'].fillna(data['LTV'].median())
+    data['Upfront_charges']=data['Upfront_charges'].fillna(data['Upfront_charges'].median())
+    data['term']=data['term'].fillna(data['term'].median())
+
+   
+    age_map = {
+    '18-24': 21,
+    '25-34': 29,
+    '35-44': 39,
+    '45-54': 49,
+    '55-64': 59,
+    '65+': 70
+    }
+
+    # Map the strings to numbers
+    data['age'] = data['age'].map(age_map)
+
+    # Now fill missing values with median and convert to int
+    data['age'] = data['age'].fillna(data['age'].median()).astype(int)
+
+
 
     # Fill categorical
     cat_cols = ['loan_limit','approv_in_adv','loan_purpose','Neg_ammortization','submission_of_application']
